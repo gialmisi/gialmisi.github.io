@@ -71,6 +71,12 @@ def test_publications_rendered_correctly(site_dir):
     assert "Misitano" in html, "expected author name 'Misitano' not present in publications page"
 
 
+def test_preprints_section_rendered(site_dir):
+    html = (site_dir / "publications" / "index.html").read_text()
+    assert 'id="preprints"' in html, "missing 'Preprints' heading on publications page"
+    assert "arxiv.org/abs/" in html, "expected an arXiv link in the preprints section"
+
+
 def test_research_rendered_correctly(site_dir):
     html = (site_dir / "research" / "index.html").read_text()
     assert "DESIDES" in html, "expected research project 'DESIDES' not present in research page"

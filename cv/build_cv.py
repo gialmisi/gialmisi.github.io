@@ -98,6 +98,9 @@ def load_all_data() -> dict:
         1 for s in masters if "ongoing" not in str(s.get("period", "")).lower()
     )
 
+    preprints = load_yaml("preprints.yaml")
+    data["preprints"] = filter_for_cv(preprints.get("preprints", []))
+
     manuscripts = load_yaml("manuscripts.yaml")
     data["manuscripts"] = filter_for_cv(manuscripts.get("manuscripts", []))
 
@@ -141,7 +144,7 @@ def rcf_style(tex: str) -> str:
 def build_cv(short: bool = False, output_name: str = "cv.tex", rcf: bool = False):
     """Build the CV by rendering the Jinja2 LaTeX template with YAML data.
 
-    In short mode the publications and manuscripts sections are left out, and
+    In short mode the publications, preprints and manuscripts sections are left out, and
     the referee section is collapsed into a single sentence. RCF mode (implies
     short) also prints degree certificate dates, the role in preparing each
     funding application, and entries tagged "rcf".
@@ -184,7 +187,7 @@ def build_cv(short: bool = False, output_name: str = "cv.tex", rcf: bool = False
 
     # Keys whose values are URLs and must remain valid inside \href{}.
     # Inside \href{URL}{...}, only %, #, and \ need escaping; underscores etc. must stay raw.
-    URL_KEYS = {"doi", "open_access", "uri", "url", "slides", "poster", "recording", "link"}
+    URL_KEYS = {"doi", "open_access", "uri", "url", "slides", "poster", "recording", "link", "code", "dataset"}
 
     def escape_url(url: str) -> str:
         return url.replace("\\", r"\\").replace("%", r"\%").replace("#", r"\#")
@@ -218,7 +221,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--short",
         action="store_true",
-        help="omit publications and manuscripts, and condense the referee section",
+        help="omit publications, preprints and manuscripts, and condense the referee section",
     )
     parser.add_argument(
         "--output",

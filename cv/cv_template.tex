@@ -340,6 +340,15 @@ Total: ((( publications_total ))) peer-reviewed publications, of which ((( publi
 \item ((( pub.authors ))), ``((( pub.title )))'', \textit{((( pub.journal )))}, ((( pub.year ))).((*- if pub.doi *)) \href{((( pub.doi )))}{DOI}.((*- endif *))((*- if pub.open_access *)) \href{((( pub.open_access )))}{Open access}((*- if pub.open_access_note *)), ((( pub.open_access_note )))((*- endif *)).((*- endif *))
 ((*- endfor *))
 \end{enumerate}
+((*- if preprints *))
+
+\textbf{Preprints:}
+\begin{enumerate}
+((*- for pp in preprints *))
+\item ((( pp.authors ))), ``((( pp.title )))'', \textit{((( pp.repository )))}, ((( pp.year ))). \href{((( pp.url )))}{arXiv}.((*- if pp.code *)) \href{((( pp.code )))}{Code}.((*- endif *))((*- if pp.dataset *)) \href{((( pp.dataset )))}{Data}.((*- endif *))
+((*- endfor *))
+\end{enumerate}
+((*- endif *))
 ((*- if manuscripts *))
 
 \textbf{Manuscripts under review or preparation:}

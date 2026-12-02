@@ -88,7 +88,7 @@ The first command renders the Jinja2 template into `cv/output/cv.tex`. The secon
 ### Variants
 
 ```bash
-just cv-short       # cv/output/cv_short.pdf: without publications and manuscripts
+just cv-short       # cv/output/cv_short.pdf: without publications, preprints and manuscripts
 just cv-rcf 2027    # cv/output/cv_RCF2027_Misitano.pdf: RCF application CV
 ```
 
@@ -153,6 +153,7 @@ An entry with `rcf_category` must also provide `authors`, `title`, `journal`, an
 | `supervision.yaml` | Thesis supervision |
 | `activities.yaml` | Positions of trust, rewards, funding |
 | `publications.yaml` | Peer-reviewed publications (with `rcf_category` for the publication list) |
+| `preprints.yaml` | Preprints (arXiv etc.), not in the RCF list |
 | `manuscripts.yaml` | Manuscripts under review |
 | `disseminations.yaml` | Invited talks, conferences, tutorials |
 | `career_breaks.yaml` | Career breaks (optional, CV only) |

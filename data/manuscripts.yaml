@@ -19,11 +19,6 @@ manuscripts:
     journal: "Autonomous Agents and Multi-Agent Systems"
     status: "manuscript under preparation"
     include: [cv]
-  - title: "Generating Zero-cost Shadow Price Equivalent Information for Opaque-box Optimization Problems"
-    authors: "G. Misitano, J. Branke"
-    journal: "Journal TBD"
-    status: "manuscript under preparation"
-    include: [cv]
   - title: "Interactive Multiobjective Optimization in Mobile Health Clinic Planning"
     authors: "G. Misitano, I. Kropp, M. Rush"
     journal: "Journal TBD"
