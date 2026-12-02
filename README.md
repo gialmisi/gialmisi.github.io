@@ -8,7 +8,7 @@ Personal academic homepage and CV for Giovanni Misitano, built with ProperDocs a
 ├── data/                  # YAML data files (shared by website, CV, and publication list)
 ├── website/               # ProperDocs page sources (Markdown + Jinja2 macros)
 ├── macros/main.py         # ProperDocs macros plugin: load_data / load_data_for
-├── mkdocs.yml             # ProperDocs configuration
+├── properdocs.yml         # ProperDocs configuration
 ├── lib/build_utils.py     # Shared LaTeX/YAML utilities for build scripts
 ├── cv/
 │   ├── build_cv.py        # Builds cv/output/cv.tex from data/ and the template
@@ -18,6 +18,7 @@ Personal academic homepage and CV for Giovanni Misitano, built with ProperDocs a
 │   ├── build_publications.py   # Builds the RCF publication list from data/
 │   ├── publications_template.tex  # Jinja2 LaTeX template (RCF format)
 │   └── output/            # Generated .tex and .pdf
+├── tests/                 # pytest: site build and data filtering
 ├── justfile               # Build recipes
 └── pyproject.toml         # Python dependencies (managed with uv)
 ```
@@ -31,9 +32,18 @@ Personal academic homepage and CV for Giovanni Misitano, built with ProperDocs a
 Install dependencies:
 
 ```bash
-uv sync
+uv sync --extra dev   # includes pytest
 # or
-just sync
+just sync             # without pytest
+```
+
+If the project directory is moved, recreate the virtual environment
+(`rm -rf .venv && uv sync --extra dev`): its scripts hard-code the old path.
+
+Run the tests (they rebuild `site/`):
+
+```bash
+uv run --extra dev pytest
 ```
 
 ## Website
@@ -75,6 +85,15 @@ cd cv/output && pdflatex cv.tex && pdflatex cv.tex
 
 The first command renders the Jinja2 template into `cv/output/cv.tex`. The second compiles it to PDF (run twice for correct page references in the header).
 
+### Variants
+
+```bash
+just cv-short       # cv/output/cv_short.pdf: without publications and manuscripts
+just cv-rcf 2027    # cv/output/cv_RCF2027_Misitano.pdf: RCF application CV
+```
+
+The RCF mode (`build_cv.py --rcf YEAR`) produces the 3-page application CV: certificate dates, roles in funding applications, and entries tagged `include: [rcf]` (RCF only).
+
 ## List of Publications
 
 Generates a publication list PDF following the [Research Council of Finland guidelines](https://www.aka.fi/en/research-funding/apply-for-funding/how-to-apply-for-funding/az-index-of-application-guidelines/list-of-publications/), with publications classified by Ministry of Education categories (A-I).
@@ -97,7 +116,8 @@ cd publications/output && pdflatex publications_RCF2026_Misitano.tex && pdflatex
 ### Build both CV and publication list
 
 ```bash
-just docs
+just docs          # cv + publications
+just rcf 2027      # RCF application CV + publication list for the 2027 call
 ```
 
 ## Updating content
@@ -111,6 +131,7 @@ Each entry in a YAML data file has an `include` list that controls where it appe
 - `include: [website]` — website only
 - `include: [cv]` — CV only
 - `include: [website, cv]` — both
+- `include: [rcf]` — RCF application CV only (`just cv-rcf`)
 
 If `include` is omitted, the entry appears in both website and CV by default.
 
