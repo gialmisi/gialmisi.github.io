@@ -61,6 +61,18 @@ conferences:
     include: [website]
 
 invitations:
+  - title: "Shadow fronts for free: what relaxing a constraint buys, from a single evolutionary run"
+    event: "ISMA seminar, Information Systems Management & Analytics Group, University of Warwick, United Kingdom (with J. Branke)"
+    date: "2026"
+    slides: "data/slides/Warwick2026.pdf"
+    interactive: "data/slides/Warwick2026.html"
+    include: [website, cv]
+  - title: "Ask before you guess: Belief rule bases for integrating engineering knowledge into evolutionary multiobjective optimization"
+    event: "AID Centre seminar series, Alliance Manchester Business School, University of Manchester, United Kingdom"
+    date: "2026"
+    slides: "data/slides/AMBS2026.pdf"
+    interactive: "data/slides/AMBS2026.html"
+    include: [website, cv]
   - title: "Explainable Interactive Multiobjective Optimization: The What, The How, and Why You Should Care"
     event: "The 1st International Workshop on Explainability and Interpretability in Optimization, Nuremberg, Germany"
     date: "2025"

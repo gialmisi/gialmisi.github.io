@@ -16,8 +16,8 @@ hide:
 {% for invitation in load_data_for('disseminations.yaml', 'website')['invitations'] %}
 ### {{ invitation.title }}
 *{{ invitation.event }}, {{ invitation.date }}*<br>
-{% if invitation.slides %}[Slides]({{ invitation.slides }}){% endif %}{% if invitation.recording %}{% if invitation.slides %} | {% endif %}[Recording]({{ invitation.recording }})
-{% endif %}
+{% if invitation.slides %}[Slides]({{ invitation.slides }}){% endif %}{% if invitation.interactive %}{% if invitation.slides %} | {% endif %}[Interactive slides]({{ invitation.interactive }}){% endif %}{% if invitation.recording %}{% if invitation.slides or invitation.interactive %} | {% endif %}[Recording]({{ invitation.recording }}){% endif %}
+
 {% endfor %}
 
 ## Presentations
