@@ -35,7 +35,7 @@ conferences:
     slides: "data/slides/EURO2024.pdf"
     include: [website]
   - title: "Recent developments in integrating explainability with interactive multiobjective optimization methods"
-    event: "27th International Conference on Multiple Criteria Decision Making, Hammamet, Tunisia Kingdom"
+    event: "27th International Conference on Multiple Criteria Decision Making, Hammamet, Tunisia"
     date: "2024"
     slides: "data/slides/MCDM2024.pdf"
     include: [website]
@@ -61,6 +61,18 @@ conferences:
     include: [website]
 
 invitations:
+  - title: "Shadow fronts for free: what relaxing a constraint buys, from a single evolutionary run"
+    event: "ISMA seminar, Information Systems Management & Analytics Group, University of Warwick, United Kingdom (with J. Branke)"
+    date: "2026"
+    slides: "data/slides/Warwick2026.pdf"
+    interactive: "data/slides/Warwick2026.html"
+    include: [website, cv]
+  - title: "Ask before you guess: Belief rule bases for integrating engineering knowledge into evolutionary multiobjective optimization"
+    event: "AID Centre seminar series, Alliance Manchester Business School, University of Manchester, United Kingdom"
+    date: "2026"
+    slides: "data/slides/AMBS2026.pdf"
+    interactive: "data/slides/AMBS2026.html"
+    include: [website, cv]
   - title: "Explainable Interactive Multiobjective Optimization: The What, The How, and Why You Should Care"
     event: "The 1st International Workshop on Explainability and Interpretability in Optimization, Nuremberg, Germany"
     date: "2025"
@@ -77,9 +89,9 @@ invitations:
     event: "Nokia Foundation Awards Ceremony 2022, Aalto University"
     date: "2022"
     slides: "data/slides/millenium_pitch.pdf"
-    include: [website, cv]
+    include: [website]  # CV: listed once, as the award (activities.yaml)
   - title: "Explainable artificial intelligence and explainable multiobjective optimization"
-    event: "CCLS seminar, University of Leiden"
+    event: "CCLS seminar, Leiden University"
     date: "2022"
     slides: "data/slides/CCLS2022.pdf"
     include: [website, cv]
@@ -123,7 +135,7 @@ media:
     venue: "Millennium Innovation Forum 2022, Nokia Foundation"
     date: "2022"
     link: "https://www.youtube.com/watch?v=Rt1YKWaNG94"
-    include: [website, cv]
+    include: [website]  # CV: listed once, as the award (activities.yaml)
 
 tutorials:
   - title: "Parempia kompromissiratkaisuja ja päätöksiä monitavoiteoptimoinnin avulla"

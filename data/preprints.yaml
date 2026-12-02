@@ -1,0 +1,11 @@
+# Preprints (not yet peer-reviewed), newest first. Not in the RCF publication list.
+# When a preprint is published, move it to publications.yaml (keep the arXiv link as open_access).
+preprints:
+  - title: "Constraint-Relaxation Trade-offs as a By-Product of Evolutionary Black-Box Optimization"
+    authors: "G. Misitano, J. Branke"
+    repository: "arXiv:2611.37381 [math.OC]"
+    year: "2026"
+    url: "https://arxiv.org/abs/2611.37381"
+    code: "https://doi.org/10.5281/zenodo.24581876"
+    dataset: "https://doi.org/10.5281/zenodo.24581507"
+    include: [website, cv]
